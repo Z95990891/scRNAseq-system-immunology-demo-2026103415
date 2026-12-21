@@ -10,7 +10,7 @@ pdf("figures/figure1/QC_violin_before_filtering.pdf", width = 10, height = 5)
 print(VlnPlot(seu, features = c("nFeature_RNA", "nCount_RNA", "percent.mt"), ncol = 3))
 dev.off()
 
-seu <- subset(seu, subset = nFeature_RNA > 200 & nFeature_RNA < 6000 & percent.mt < 15)
+seu <- subset(seu, subset = nFeature_RNA > 200 & nFeature_RNA < 6000 & percent.mt < 10)
 seu <- NormalizeData(seu)
 seu <- FindVariableFeatures(seu, selection.method = "vst", nfeatures = 3000)
 seu <- ScaleData(seu)
